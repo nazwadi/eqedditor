@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Item extends Model
 {
+    protected $connection = 'eqemu';
     protected $table = 'items';
 
     public $timestamps = false;

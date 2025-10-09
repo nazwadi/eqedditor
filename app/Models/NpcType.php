@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class NpcType extends Model
 {
+    protected $connection = 'eqemu';
     protected $table = 'npc_types';
 
     public $timestamps = false;
@@ -58,5 +59,34 @@ class NpcType extends Model
     public function lootTable(): BelongsTo
     {
         return $this->belongsTo(LootTable::class, 'loottable_id');
+    }
+
+    public function zone()
+    {
+        return $this->belongsTo(Zone::class, 'zoneid');
+    }
+    public function faction()
+    {
+        return $this->belongsTo(NpcFaction::class, 'npc_faction_id');
+    }
+    public function factionEntries()
+    {
+        return $this->hasMany(NpcFactionEntry::class, 'npc_faction_id', 'npc_faction_id');
+    }
+
+    public function pet()
+    {
+        return $this->hasOne(Pet::class, 'npcID', 'id');
+    }
+
+    public function emotes()
+    {
+        return $this->hasMany(NpcEmote::class, 'emoteid', 'emoteid');
+    }
+
+    // Accessor for computed fields (e.g., see_invis_text from legacy code)
+    public function getSeeInvisTextAttribute()
+    {
+        return $this->see_invis ? 'Yes' : 'No'; // Replace with your legacy logic
     }
 }

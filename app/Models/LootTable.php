@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class LootTable extends Model
 {
+    protected $connection = 'eqemu';
     protected $table = 'loottable';
 
     public $timestamps = false;

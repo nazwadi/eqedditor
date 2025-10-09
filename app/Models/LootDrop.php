@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class LootDrop extends Model
 {
+    protected $connection = 'eqemu';
     protected $table = 'lootdrop';
 
     protected $timestamp = false;

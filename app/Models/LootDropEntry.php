@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LootDropEntry extends Model
 {
+    protected $connection = 'eqemu';
     protected $table = 'lootdrop_entries';
 
     public $timestamps = false;

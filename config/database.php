@@ -83,6 +83,20 @@ return [
             ]) : [],
         ],
 
+        'eqemu' => [
+            'driver' => 'mysql',
+            'host' => env('EQEMU_DB_HOST', '127.0.0.1'),
+            'port' => env('EQEMU_DB_PORT', '3306'),
+            'database' => env('EQEMU_DB_DATABASE', 'peq'),
+            'username' => env('EQEMU_DB_USERNAME', 'root'),
+            'password' => env('EQEMU_DB_PASSWORD', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'latin1',
+            'collation' => 'latin1_swedish_ci',
+            'prefix' => '',
+            'strict' => false,
+        ],
+
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),
